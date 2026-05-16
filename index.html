@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Heart Animation</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:black;
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    height:100vh;
+
+    font-family:Arial, sans-serif;
+}
+
+#heart{
+    position:relative;
+
+    width:600px;
+    height:600px;
+
+    animation:beat 1.5s infinite;
+}
+
+.text{
+    position:absolute;
+
+    color:#ffd1dc;
+
+    font-size:24px;
+    font-weight:bold;
+
+    white-space:nowrap;
+
+    text-shadow:
+    0 0 10px pink,
+    0 0 20px red,
+    0 0 40px red;
+
+    opacity:0;
+
+    animation:
+    fade 4s infinite,
+    glow 2s infinite alternate;
+}
+
+@keyframes beat{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.05);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
+
+@keyframes glow{
+
+    from{
+        filter:drop-shadow(0 0 10px red);
+    }
+
+    to{
+        filter:drop-shadow(0 0 25px crimson);
+    }
+}
+
+@keyframes fade{
+
+    0%{
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    50%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="heart"></div>
+
+<script>
+
+const heart = document.getElementById("heart");
+
+function createText(x, y, delay){
+
+    const text = document.createElement("div");
+
+    text.className = "text";
+
+    text.innerText = "THE BEST";
+
+    text.style.left = `${x}px`;
+    text.style.top = `${y}px`;
+
+    text.style.animationDelay = `${delay}s`;
+
+    heart.appendChild(text);
+}
+
+let delay = 0;
+
+for(let t = 0; t < Math.PI * 2; t += 0.18){
+
+    const x =
+        16 * Math.pow(Math.sin(t), 3);
+
+    const y =
+        13 * Math.cos(t)
+        - 5 * Math.cos(2 * t)
+        - 2 * Math.cos(3 * t)
+        - Math.cos(4 * t);
+
+    createText(
+        x * 14 + 250,
+        -y * 14 + 220,
+        delay
+    );
+
+    delay += 0.08;
+}
+
+</script>
+
+</body>
+</html>
